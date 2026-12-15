@@ -282,37 +282,67 @@ Infrastructure recovery was subsequently performed.
 
 ## 15. Project Implementation Evidence
 
-### 15.1 Application Gateway — Backend Health
+### 15.1 Azure Resource Group
 
-Both backend virtual machines successfully passed the web and API health probes, demonstrating healthy backend connectivity.
+Overview of the deployed NexaRetail cloud infrastructure.
 
-![Application Gateway Backend Health](screenshots/01-backend-health.png)
+![Azure Resource Group](Resource%20Group.png)
 
-### 15.2 NexaRetail E-Commerce Application
+### 15.2 Virtual Network Architecture
 
-Functional storefront integrated with Flask REST APIs and Azure SQL Database, displaying live product information and inventory.
+Virtual network and subnet configuration supporting network segmentation and private connectivity.
 
-![NexaRetail Product Catalogue](screenshots/02-product-catalogue.png)
+![Virtual Network](vnet.png)
 
-### 15.3 Successful Order Processing
+### 15.3 Application Gateway — Backend Health
 
-End-to-end checkout verification demonstrating persistent database transactions, inventory updates and idempotent order processing.
+Both backend virtual machines successfully passed the web and API health probes.
 
-![Successful Order Confirmation](screenshots/03-order-confirmation.png)
+![Backend Health](01-backend-health.png)
 
-### 15.4 Azure Monitor — Infrastructure Monitoring
+### 15.4 NexaRetail E-Commerce Application
 
-Monitoring unhealthy backend hosts to detect infrastructure failures and validate recovery.
+Functional storefront integrated with Flask REST APIs and Azure SQL Database.
 
-![Azure Monitor Backend Health](screenshots/04-unhealthy-host-metric.png)
+![Product Catalogue](02-product-catalogue.png)
 
-### 15.5 Web Application Firewall
+### 15.5 Successful Order Processing
 
-Application Gateway WAF configuration demonstrating web request inspection capabilities.
+End-to-end checkout demonstrating persistent database transactions, inventory updates and idempotent order processing.
 
-![WAF Configuration](screenshots/05-waf-body-inspection.png)
+![Order Confirmation](03-order-confirmation.png)
 
-### 15.6 Distributed Concurrency Test
+### 15.6 Private Endpoint Configuration
+
+Private connectivity for Azure SQL Database and Azure Key Vault.
+
+![Private Endpoints](Private-Endpints1.png)
+
+### 15.7 Web Application Firewall
+
+Application Gateway WAF configuration and web request inspection.
+
+![WAF Policy](WAF-Policy1.png)
+
+![WAF Policy Configuration](WAF-Policy2.png)
+
+![WAF Body Inspection](05-waf-body-inspection.png)
+
+### 15.8 Microsoft Sentinel — Security Operations
+
+Security event monitoring, incident detection and investigation.
+
+![Microsoft Sentinel](Sentinel.png)
+
+### 15.9 Azure Monitor — Infrastructure Monitoring
+
+Proactive infrastructure monitoring and operational alert configuration.
+
+![Azure Monitor](Azure-Monitor.png)
+
+![Unhealthy Host Count](04-unhealthy-host-metric.png)
+
+### 15.10 Distributed Concurrency Testing
 
 Five concurrent requests were processed across two backend servers using the same idempotency key.
 
@@ -325,8 +355,9 @@ Five concurrent requests were processed across two backend servers using the sam
 | VM-01 requests | 3 |
 | VM-02 requests | 2 |
 | Inventory reduction | 1 unit |
+| Consistent order ID | Verified |
 
-### 15.7 HTTPS and TLS Verification
+### 15.11 HTTPS and TLS Verification
 
 | Test | Result |
 |---|---|
@@ -335,7 +366,7 @@ Five concurrent requests were processed across two backend servers using the sam
 | HTTPS API health | Healthy |
 | Local certificate validation | Passed |
 
-### 15.8 Final Infrastructure Security Audit
+### 15.12 Final Infrastructure Security Audit
 
 | Security Control | Verified Result |
 |---|---|
