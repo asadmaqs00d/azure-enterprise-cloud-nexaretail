@@ -279,6 +279,7 @@ Infrastructure recovery was subsequently performed.
 | Monitoring notification test failure | Validated using a real infrastructure alert |
 
 
+
 ## 15. Project Implementation Evidence
 
 ### 15.1 Application Gateway — Backend Health
@@ -348,6 +349,7 @@ Five concurrent requests were processed across two backend servers using the sam
 | WAF | Prevention Mode |
 | Azure Monitor alerts | 4/4 Enabled |
 | Operational email notification | Successfully received |
+
 
 
 ## 16. Skills Demonstrated
