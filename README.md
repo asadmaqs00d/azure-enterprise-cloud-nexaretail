@@ -278,9 +278,77 @@ Infrastructure recovery was subsequently performed.
 | HTTP redirection issue | Corrected listener routing configuration |
 | Monitoring notification test failure | Validated using a real infrastructure alert |
 
-## 15. Project Evidence
 
-Project screenshots, architecture documentation and sanitized technical validation evidence will be organized in the repository.
+## 15. Project Implementation Evidence
+
+### 15.1 Application Gateway — Backend Health
+
+Both backend virtual machines successfully passed the web and API health probes, demonstrating healthy backend connectivity.
+
+![Application Gateway Backend Health](screenshots/01-backend-health.png)
+
+### 15.2 NexaRetail E-Commerce Application
+
+Functional storefront integrated with Flask REST APIs and Azure SQL Database, displaying live product information and inventory.
+
+![NexaRetail Product Catalogue](screenshots/02-product-catalogue.png)
+
+### 15.3 Successful Order Processing
+
+End-to-end checkout verification demonstrating persistent database transactions, inventory updates and idempotent order processing.
+
+![Successful Order Confirmation](screenshots/03-order-confirmation.png)
+
+### 15.4 Azure Monitor — Infrastructure Monitoring
+
+Monitoring unhealthy backend hosts to detect infrastructure failures and validate recovery.
+
+![Azure Monitor Backend Health](screenshots/04-unhealthy-host-metric.png)
+
+### 15.5 Web Application Firewall
+
+Application Gateway WAF configuration demonstrating web request inspection capabilities.
+
+![WAF Configuration](screenshots/05-waf-body-inspection.png)
+
+### 15.6 Distributed Concurrency Test
+
+Five concurrent requests were processed across two backend servers using the same idempotency key.
+
+| Validation Metric | Result |
+|---|---:|
+| Concurrent requests | 5 |
+| Successful responses | 5 |
+| Unique orders created | 1 |
+| Duplicate orders prevented | 4 |
+| VM-01 requests | 3 |
+| VM-02 requests | 2 |
+| Inventory reduction | 1 unit |
+
+### 15.7 HTTPS and TLS Verification
+
+| Test | Result |
+|---|---|
+| HTTP-to-HTTPS redirection | 307 Temporary Redirect |
+| HTTPS website | 200 OK |
+| HTTPS API health | Healthy |
+| Local certificate validation | Passed |
+
+### 15.8 Final Infrastructure Security Audit
+
+| Security Control | Verified Result |
+|---|---|
+| Private backend virtual machines | 2/2 |
+| Healthy backend entries | 4/4 |
+| Private endpoint connections | 2/2 Approved |
+| SQL public network access | Disabled |
+| Key Vault public network access | Disabled |
+| Key Vault RBAC | Enabled |
+| Managed identities | System Assigned |
+| WAF | Prevention Mode |
+| Azure Monitor alerts | 4/4 Enabled |
+| Operational email notification | Successfully received |
+
 
 ## 16. Skills Demonstrated
 
