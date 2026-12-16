@@ -31,6 +31,11 @@ The solution was designed to address the following business requirements:
 
 ## 3. Solution Architecture
 
+![NexaRetail Azure Architecture](nexaretail-architecture.png)
+
+*Figure 1. NexaRetail enterprise-inspired Azure cloud architecture integrating secure networking, high availability, private connectivity, SIEM/SOAR and infrastructure monitoring.*
+
+
 ```mermaid
 flowchart TD
     U[Internet Users] -->|HTTPS 443| AGW
